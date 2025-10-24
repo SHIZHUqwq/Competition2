@@ -1,0 +1,21 @@
+{
+  "refrigerator": {
+    "name": "冰箱",
+    "components": ["压缩机", "冷凝器", "蒸发器", "门体"],
+    "workstations": [
+      {"name": "零件上料", "arm": "机械臂1"},
+      {"name": "箱体组装", "arm": "机械臂2"},
+      {"name": "制冷系统", "arm": "机械臂3"},
+      {"name": "门体安装", "arm": "机械臂4"}
+    ]
+  },
+  "washing_machine": {
+    "name": "洗衣机",
+    "components": ["内筒", "电机", "控制系统", "外壳"],
+    "workstations": [
+      {"name": "筒体安装", "arm": "机械臂1"},
+      {"name": "传动系统", "arm": "机械臂2"},
+      {"name": "外壳封装", "arm": "机械臂3"}
+    ]
+  }
+}

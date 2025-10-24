@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>家电生产线智能监控与预测系统</title>
+    <link rel="stylesheet" href="system.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- 头部标题 -->
+        <div class="header">
+            <h1>🏭 家电生产线智能监控与预测系统</h1>
+            <div class="industry-demand">
+
+</div>
+            <div class="product-selector">
+                <select id="productSelect">
+                    <option value="refrigerator">冰箱生产线</option>
+                    <option value="washing_machine">洗衣机生产线</option>
+                    <option value="air_conditioner">空调生产线</option>
+                </select>
+            </div>
+        </div>
+
+    <!-- 左侧监控面板 -->
+<div class="monitor-panel">
+    <div class="monitor-panel-content">
+        <!-- 通信监控组 -->
+        <div class="panel-group">
+            <div class="panel-group-title">📡📡 通信监控</div>
+            <div class="metrics-grid">
+                <div class="metric-card compact">
+                    <div class="metric-label">Modbus延迟</div>
+                    <div class="metric-value">3.2<span class="metric-unit">ms</span></div>
+                </div>
+                <div class="metric-card compact">
+                    <div class="metric-label">MQTT时延</div>
+                    <div class="metric-value">12.5<span class="metric-unit">ms</span></div>
+                </div>
+                <div class="metric-card compact">
+                    <div class="metric-label">YOLO帧率</div>
+                    <div class="metric-value">20.3<span class="metric-unit">FPS</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 系统状态组 -->
+        <div class="panel-group">
+            <div class="panel-group-title">⚙⚙️ 系统状态</div>
+            <div class="metric-card compact">
+                <div class="metric-label">系统状态</div>
+                <div class="system-status">
+                    <span class="status-indicator status-online"></span>
+                    <span>运行正常</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 安全状态组 -->
+        <div class="panel-group">
+            <div class="panel-group-title">🔒🔒 安全状态</div>
+            <div class="metric-card compact">
+                <div class="metric-label">安全指数</div>
+                <div class="metric-value">96.8<span class="metric-unit">%</span></div>
+            </div>
+
+            <div class="security-status-compact">
+                <div class="security-item-compact">
+                    <span>数据加密:</span>
+                    <span class="status-online">国密SM4</span>
+                </div>
+                <div class="security-item-compact">
+                    <span>通信安全:</span>
+                    <span class="status-online">TLS 1.3</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 工业协议组 -->
+        <div class="panel-group">
+            <div class="panel-group-title">🔗🔗 工业协议</div>
+            <div class="protocol-status-compact">
+                <div class="protocol-item-compact">
+                    <span>OPC-UA:</span>
+                    <span class="status-online">正常</span>
+                    <span class="protocol-data">45ms</span>
+                </div>
+                <div class="protocol-item-compact">
+                    <span>Profibus:</span>
+                    <span class="status-online">正常</span>
+                    <span class="protocol-data">28ms</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 机械臂监控组 -->
+        <div class="panel-group">
+            <div class="panel-group-title">🤖🤖 机械臂监控</div>
+            <div class="metrics-grid">
+                <div class="metric-card compact">
+                    <div class="metric-label">机械臂温度</div>
+                    <div class="metric-value">26.5<span class="metric-unit">°C</span></div>
+                </div>
+            </div>
+
+            <div class="metric-card compact">
+                <div class="metric-label">机械臂状态</div>
+                <div class="arm-status-container" id="armStatusContainer">
+                    <!-- 机械臂状态会动态显示在这里 -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 生产统计组 -->
+        <div class="panel-group">
+            <div class="panel-group-title">📊📊 生产统计</div>
+            <div class="production-stats">
+                <div class="stat-item">
+                    <div class="stat-value">128</div>
+                    <div class="stat-label">今日产量</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">98.2%</div>
+                    <div class="stat-label">合格率</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 预测状态监控 -->
+        <div class="panel-group">
+            <div class="panel-group-title">🔮🔮 预测分析</div>
+            <div class="prediction-container" id="predictionContainer">
+                <!-- 预测状态会动态显示在这里 -->
+            </div>
+        </div>
+
+        <!-- 动态添加的面板（JavaScript中添加的） -->
+        <div class="panel-group">
+            <div class="panel-group-title">📊 工业通信效率</div>
+            <div class="metric-card compact">
+                <div class="metric-label">通信效率监控</div>
+                <div id="communicationStatus"></div>
+            </div>
+        </div>
+
+        <div class="panel-group">
+            <div class="panel-group-title">⚡ 能源效率监控</div>
+            <div class="metric-card compact">
+                <div class="metric-label">能耗统计</div>
+                <div id="energyEfficiency"></div>
+            </div>
+        </div>
+
+        <div class="panel-group">
+            <div class="panel-group-title">💻 系统性能统计</div>
+            <div class="metric-card compact">
+                <div class="metric-label">性能指标</div>
+                <div style="font-size:12px; margin-top:8px;">
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>CPU使用率:</span>
+                        <span id="cpuUsage">15.2%</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>内存使用:</span>
+                        <span id="memoryUsage">45.8%</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between;">
+                        <span>网络延迟:</span>
+                        <span id="networkLatency">8.3ms</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        <!-- 中央可视化区域 - 生产线 -->
+        <div class="visualization-panel">
+            
+            <div class="production-line" id="productionLine">
+                <!-- 传送带 -->
+                <div class="conveyor-belt"></div>
+                <div class="agv-path"></div>
+
+                <!-- AGV目的地 -->
+                <div class="agv-destination" style="left: 20%;">原料区</div>
+                <div class="agv-destination" style="left: 40%;">装配区</div>
+                <div class="agv-destination" style="left: 60%;">检测区</div>
+
+                <!-- 成品仓库 -->
+                <div class="warehouse-area">
+                    <div>成品仓库</div>
+                    <div id="warehouseCount">0台</div>
+                </div>
+
+                <!-- 机械臂 -->
+                <div class="robotic-arm arm-1">
+                    <div class="arm-claw"></div>
+                    <div>机械臂</div>
+                </div>
+                <div class="robotic-arm arm-2">
+                    <div class="arm-claw"></div>
+                    <div>机械臂</div>
+                </div>
+                <div class="robotic-arm arm-3">
+                    <div class="arm-claw"></div>
+                    <div>机械臂</div>
+                </div>
+                <div class="robotic-arm arm-4">
+                    <div class="arm-claw"></div>
+                    <div>机械臂</div>
+                </div>
+
+                <!-- 工作站 -->
+                <div class="workstation workstation-1 active">
+                    <div class="station-label">底盘安装</div>
+                </div>
+                <div class="workstation workstation-2">
+                    <div class="station-label">箱体组装</div>
+                </div>
+                <div class="workstation workstation-3">
+                    <div class="station-label">制冷系统</div>
+                </div>
+                <div class="workstation workstation-4">
+                    <div class="station-label">门体安装</div>
+                </div>
+
+                <!-- 零部件 -->
+                <div class="component" id="component1" style="left: 5%; top: 70%; background: #ff6b6b;">🔩</div>
+                <div class="component" id="component2" style="left: 8%; top: 70%; background: #4ecdc4;">📦</div>
+                <div class="component" id="component3" style="left: 11%; top: 70%; background: #ffe66d;">❄️</div>
+                <div class="component" id="component4" style="left: 14%; top: 70%; background: #95e1d3;">🚪</div>
+
+                <!-- 产品 -->
+                <div class="product" id="product1" style="left: 75%; top: 70%; display: none;">❄️</div>
+                <div class="product" id="product2" style="left: 80%; top: 70%; display: none;">❄️</div>
+
+                <!-- AGV小车 -->
+                <div class="agv-vehicle" id="agv" style="left: 20%;">
+                    <div>AGV</div>
+                    <div id="agvLoad" style="font-size: 10px;">空载</div>
+                </div>
+
+                <!-- 预测面板 -->
+                <div class="prediction-panel" id="predictionPanel">
+                    <div class="section-title">🔮 状态预测</div>
+                    <div id="predictionContent">
+                        <!-- 预测内容会动态显示在这里 -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="yolo-detection" id="yoloCanvas">
+                <div class="detection-result detection-ok">能效标签: ✅ 合格</div>
+                <div>视觉检测区域 - AI智能识别中...</div>
+            </div>
+        </div>
+
+        <!-- 右侧控制面板 -->
+        <div class="control-panel">
+
+            <div class="control-section">
+                <div class="section-title">AGV控制系统</div>
+                <div class="agv-controls">
+                    <button class="control-btn" id="agvLeft">
+                        <span class="key">A</span>
+                        <span>左转</span>
+                    </button>
+                    <button class="control-btn" id="agvForward">
+                        <span class="key">W</span>
+                        <span>前进</span>
+                    </button>
+                    <button class="control-btn" id="agvRight">
+                        <span class="key">D</span>
+                        <span>右转</span>
+                    </button>
+                    <button class="control-btn" id="agvStop" style="grid-column: 2;">
+                        <span class="key">⏹️</span>
+                        <span>停止</span>
+                    </button>
+                    <button class="control-btn" id="agvBackward">
+                        <span class="key">S</span>
+                        <span>后退</span>
+                    </button>
+                </div>
+                <div class="agv-position" id="agvPosition">AGV位置: 原料区</div>
+            </div>
+
+            <div class="control-section">
+                <div class="section-title">产线控制</div>
+                <div class="production-controls">
+                    <div class="control-row">
+                        <button class="control-btn btn-success" id="startProduction">
+                            🚀 启动产线
+                        </button>
+                        <button class="control-btn btn-danger" id="stopProduction">
+                            ⚠️ 紧急停止
+                        </button>
+                        <button class="control-btn" id="resetProduction">
+                            🔄 复位
+                        </button>
+                    </div>
+                    <div class="speed-control">
+                        <span>产线速度:</span>
+                        <input type="range" class="speed-slider" id="speedSlider" min="0.2" max="3.0" step="0.1" value="1.0">
+                        <span class="speed-value" id="speedValue">1.0x</span>
+                    </div>
+                </div>
+            </div>
+            <div class="control-section">
+    <div class="section-title">🔮 预测性维护</div>
+    <div class="prediction-controls">
+        <div class="control-row">
+            <div class="prediction-toggle" id="predictiveMaintenanceToggle">
+                <span>智能预测</span>
+                <div class="toggle-switch"></div>
+            </div>
+        </div>
+        <div class="speed-control">
+            <span>灵敏度:</span>
+            <input type="range" id="predictiveMaintenanceSensitivity" min="1" max="10" value="5" class="speed-slider">
+            <span id="predictiveMaintenanceSensitivityValue" class="speed-value">5</span>
+        </div>
+    </div>
+</div>
+            <div class="control-section">
+                <div class="section-title">系统信息</div>
+                <div class="system-info">
+                    <div>🏢 平台版本: HongZOS v2.0</div>
+                    <div>⏱️ 运行时间: <span id="runTime">00:00:00</span></div>
+                    <div>🔗 连接状态: <span id="connectionStatus">已连接</span></div>
+                    <div>📊 今日目标: <span id="dailyTarget">150</span>台</div>
+                    <div>🏭 当前产品: <span id="currentProduct">冰箱</span></div>
+                </div>
+            </div>
+
+            <!-- 预测控制面板 -->
+            
+        </div>
+
+        <!-- 事件日志 -->
+        <div class="event-log">
+            <div class="log-title">系统事件日志</div>
+            <div class="log-content" id="eventLog">
+                <div class="log-entry log-info">
+                    <span class="log-time">[16:30:25]</span>系统初始化完成
+                </div>
+                <div class="log-entry log-info">
+                    <span class="log-time">[16:30:20]</span>机械臂安全自检通过
+                </div>
+                <div class="log-entry log-info">
+                    <span class="log-time">[16:30:15]</span>视觉检测系统就绪
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- 警告弹窗 -->
+<div id="alertModal" class="alert-modal">
+    <div class="alert-content">
+        <div class="alert-header">
+            <div class="alert-icon">⚠️⚠️⚠️</div>
+            <div class="alert-title">系统警告</div>
+            <button class="alert-close" id="alertClose">×</button>
+        </div>
+        <div class="alert-body">
+            <div id="alertMessage">警告内容将显示在这里</div>
+            <div class="alert-suggestion" id="alertSuggestion"></div>
+        </div>
+        <div class="alert-footer">
+            <button class="alert-btn alert-confirm" id="alertConfirm">确认</button>
+            <button class="alert-btn alert-details" id="alertDetails">查看详情</button>
+        </div>
+    </div>
+</div>
+
+<!-- 警告历史面板 -->
+<div id="alertHistory" class="alert-history">
+    <div class="alert-history-header">
+        <span>警告历史记录</span>
+        <button id="closeHistory">×</button>
+    </div>
+    <div class="alert-history-content" id="alertHistoryContent">
+        <!-- 警告历史记录将在这里显示 -->
+    </div>
+</div>
+    <script src="script.js"></script>
+</body>
+</html>
